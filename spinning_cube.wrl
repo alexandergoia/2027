@@ -1,0 +1,51 @@
+#VRML V2.0 utf8
+
+Background {
+  skyColor [ 0.05 0.05 0.1 ]
+}
+
+NavigationInfo {
+  type [ "EXAMINE", "ANY" ]
+}
+
+Viewpoint {
+  position 0 0 5
+  description "Front View"
+}
+
+# The 3D Object
+DEF CubeTransform Transform {
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.8 0.2 0.2
+          specularColor 0.5 0.5 0.5
+        }
+      }
+      geometry Box {
+        size 1.5 1.5 1.5
+      }
+    }
+  ]
+}
+
+# Animation Clock (loops every 4 seconds)
+DEF Clock TimeSensor {
+  cycleInterval 4.0
+  loop TRUE
+}
+
+# Keyframes for 360-degree rotation around Y and X axis
+DEF SpinInterpolator OrientationInterpolator {
+  key [ 0.0, 0.5, 1.0 ]
+  keyValue [
+    0.577 0.577 0.577 0.0,
+    0.577 0.577 0.577 3.14159,
+    0.577 0.577 0.577 6.28318
+  ]
+}
+
+# Wire the clock to the interpolator, and the interpolator to the cube
+ROUTE Clock.fraction_changed TO SpinInterpolator.set_fraction
+ROUTE SpinInterpolator.value_changed TO CubeTransform.set_rotation
